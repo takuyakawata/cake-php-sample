@@ -55,12 +55,22 @@ return function (RouteBuilder $routes): void {
          * its action called 'display', and we pass a param to select the view file
          * to use (in this case, templates/Pages/home.php)...
          */
-        $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
+        $builder->connect('/', ['controller' => 'Todos', 'action' => 'index']);
 
         /*
          * ...and connect the rest of 'Pages' controller's URLs.
          */
         $builder->connect('/pages/*', 'Pages::display');
+
+        /*
+         * TODO application specific routes
+         */
+        $builder->connect('/todos/toggle/{id}',
+            ['controller' => 'Todos', 'action' => 'toggle'],
+            ['id' => '\d+', 'pass' => ['id']]
+        );
+        $builder->connect('/todos/bulk', ['controller' => 'Todos', 'action' => 'bulk']);
+        $builder->connect('/todos/statistics', ['controller' => 'Todos', 'action' => 'statistics']);
 
         /*
          * Connect catchall routes for all controllers.

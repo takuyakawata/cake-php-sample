@@ -29,8 +29,8 @@ class CreateTodos extends BaseMigration
             'default' => false,
             'null' => false,
         ]);
-        $table->addColumn('priority', 'enum', [
-            'values' => ['low', 'medium', 'high'],
+        $table->addColumn('priority', 'string', [
+            'limit' => 10,
             'default' => 'medium',
             'null' => false,
         ]);

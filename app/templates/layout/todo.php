@@ -154,7 +154,7 @@ $cakeDescription = 'CakePHP TODOアプリケーション';
                 </div>
                 <div class="col-md-6 text-md-end">
                     <small class="text-muted">
-                        Powered by CakePHP <?= Configure::read('Cake.version', '5.x') ?>
+                        Powered by CakePHP 5.x
                     </small>
                 </div>
             </div>
